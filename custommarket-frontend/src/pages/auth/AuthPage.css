@@ -1,0 +1,319 @@
+/* ==========================================================================
+   CustomMarket — Authentication Pages (Login & Register)
+   ========================================================================== */
+
+.cm-auth {
+  padding-block: 64px 80px;
+  background: var(--cm-hero-grad);
+  border-bottom: 1px solid var(--cm-line);
+  min-height: calc(100vh - var(--cm-nav-height) - 200px);
+  display: flex;
+  align-items: center;
+}
+
+.cm-auth__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+  gap: 48px;
+  align-items: stretch;
+}
+
+/* Brand Aside Panel -------------------------------------------------------- */
+
+.cm-auth__aside {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 52px;
+  border-radius: var(--cm-radius-xl);
+  background: var(--cm-auth-grad);
+  color: #FFFFFF;
+  box-shadow: var(--cm-shadow-md);
+  border: 1px solid var(--cm-line);
+}
+
+.cm-auth__aside::before,
+.cm-auth__aside::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+
+.cm-auth__aside::before {
+  width: 380px;
+  height: 380px;
+  right: -130px;
+  top: -120px;
+}
+
+.cm-auth__aside::after {
+  width: 240px;
+  height: 240px;
+  right: -40px;
+  bottom: -120px;
+  background: rgba(86, 198, 184, 0.12);
+}
+
+.cm-auth__aside-badge {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  align-self: flex-start;
+  padding: 6px 14px;
+  margin-bottom: 22px;
+  border-radius: var(--cm-radius-pill);
+  background: rgba(255, 255, 255, 0.15);
+  color: #FFFFFF;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(4px);
+}
+
+.cm-auth__aside-title {
+  position: relative;
+  z-index: 1;
+  color: #FFFFFF;
+  font-size: clamp(1.7rem, 2.8vw, 2.25rem);
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  margin-bottom: 16px;
+}
+
+.cm-auth__aside-text {
+  position: relative;
+  z-index: 1;
+  max-width: 440px;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.cm-auth__points {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 15px;
+  margin-top: 32px;
+}
+
+.cm-auth__points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.95);
+  line-height: 1.5;
+}
+
+.cm-auth__points li::before {
+  content: '✓';
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+/* Form Card ---------------------------------------------------------------- */
+
+.cm-auth__card {
+  padding: 44px 38px;
+  background-color: var(--cm-surface);
+  border: 1px solid var(--cm-line);
+  border-radius: var(--cm-radius-xl);
+  box-shadow: var(--cm-shadow-md);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.cm-auth__title {
+  font-size: clamp(1.75rem, 3vw, 2.15rem);
+  letter-spacing: -0.025em;
+  margin-bottom: 8px;
+  color: var(--cm-ink);
+}
+
+.cm-auth__subtitle {
+  color: var(--cm-ink-soft);
+  font-size: 0.98rem;
+  margin-bottom: 28px;
+}
+
+.cm-auth__alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding: 13px 16px;
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  border-radius: var(--cm-radius-sm);
+  background-color: var(--cm-danger-soft);
+  color: var(--cm-danger-text);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.cm-auth__alert svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.cm-auth__form {
+  display: grid;
+  gap: 18px;
+}
+
+/* Fields ------------------------------------------------------------------- */
+
+.cm-field {
+  display: grid;
+  gap: 7px;
+}
+
+.cm-field__label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--cm-ink);
+}
+
+.cm-field__control {
+  position: relative;
+}
+
+.cm-field__input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--cm-line);
+  border-radius: var(--cm-radius-sm);
+  background-color: var(--cm-surface);
+  color: var(--cm-ink);
+  font-size: 0.95rem;
+  transition: border-color var(--cm-transition-fast), box-shadow var(--cm-transition-fast);
+}
+
+.cm-field__input::placeholder {
+  color: var(--cm-ink-faint);
+}
+
+.cm-field__input:focus {
+  outline: none;
+  border-color: var(--cm-primary);
+  box-shadow: 0 0 0 3px var(--cm-primary-soft);
+}
+
+.cm-field__input.is-invalid {
+  border-color: var(--cm-danger);
+}
+
+.cm-field__input.is-invalid:focus {
+  box-shadow: 0 0 0 3px var(--cm-danger-soft);
+}
+
+.cm-field__control .cm-field__input {
+  padding-right: 46px;
+}
+
+.cm-field__toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--cm-ink-faint);
+  background-color: transparent;
+  transition: color var(--cm-transition-fast), background-color var(--cm-transition-fast);
+  cursor: pointer;
+}
+
+.cm-field__toggle:hover {
+  background-color: var(--cm-surface-alt);
+  color: var(--cm-ink);
+}
+
+.cm-field__error {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--cm-danger);
+}
+
+/* Actions ------------------------------------------------------------------ */
+
+.cm-auth__submit {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.cm-auth__spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-top-color: #FFFFFF;
+  border-radius: 50%;
+  animation: cm-auth-spin 0.7s linear infinite;
+}
+
+@keyframes cm-auth-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cm-auth__switch {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 0.93rem;
+  color: var(--cm-ink-soft);
+}
+
+.cm-auth__switch a {
+  color: var(--cm-primary);
+  font-weight: 700;
+}
+
+.cm-auth__switch a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive --------------------------------------------------------------- */
+
+@media (max-width: 920px) {
+  .cm-auth {
+    padding-block: 40px 60px;
+  }
+
+  .cm-auth__grid {
+    grid-template-columns: minmax(0, 500px);
+    justify-content: center;
+  }
+
+  .cm-auth__aside {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .cm-auth__card {
+    padding: 32px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-auth__spinner {
+    animation: none !important;
+  }
+}
