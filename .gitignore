@@ -1,6 +1,3 @@
-# The Android Studio project is maintained locally for now.
-/pv-android/
-
 # Dependencies and generated files
 node_modules/
 target/

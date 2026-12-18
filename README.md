@@ -9,8 +9,6 @@ ProductVerse is a product customization and marketplace web app. Customers can b
 | [`pv-frontend/`](pv-frontend/) | Active React 19 and Vite web app |
 | [`pv-backend/backend/`](pv-backend/backend/) | Active Java 21 and Spring Boot API |
 
-The Android Studio project is kept locally and is not part of this repository.
-
 ## Run locally
 
 Install Java 21, Node.js 20 or newer, npm, and MySQL 8 or newer. The backend includes a Maven wrapper, so a separate Maven installation is optional.
