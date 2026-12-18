@@ -13,7 +13,7 @@ React 19 + Vite single-page app for the ProductVerse marketplace, Design Studio,
 ## Windows (PowerShell) — first run
 
 ```powershell
-cd "C:\Users\hp\Videos\Productverse\pv-frontend"
+cd pv-frontend
 Copy-Item .env.example .env.local -ErrorAction SilentlyContinue
 # Edit .env.local if the API is not on http://localhost:8080/api/v1
 notepad .env.local
@@ -21,7 +21,7 @@ npm install
 npm run dev
 ```
 
-The app opens at `http://localhost:5173`. Start the backend first (see `pv-backend/backend/README.md`), otherwise dashboards show a connection error.
+The app opens at `http://localhost:5173`. Start the backend first (see [`pv-backend/backend/README.md`](../pv-backend/backend/README.md)), otherwise dashboards show a connection error.
 
 ## Configuration
 
@@ -72,5 +72,5 @@ Motion behavior: route roots fade in via `cm-page-enter`, card grids rise in wit
 ## Known limitations
 
 - Payment provider is not configured, so checkout leaves orders unpaid and the UI says so instead of simulating success.
-- No browser E2E suite is committed; verification is manual plus backend unit tests. See `pv-backend/backend/TESTING.md`.
+- No browser E2E suite is committed; verification is manual plus backend unit tests. See [`pv-backend/backend/TESTING.md`](../pv-backend/backend/TESTING.md).
 - `npm run lint` currently reports 3 pre-existing errors in Design Studio files (unused imports, a `setState` inside an effect). Brand/Admin code is lint-clean.

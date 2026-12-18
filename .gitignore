@@ -1,44 +1,23 @@
-# Dependencies
+# The Android Studio project is maintained locally for now.
+/pv-android/
+
+# Dependencies and generated files
 node_modules/
-custommarket-frontend/node_modules/
-
-# Build outputs
 target/
-custommarket-backend/target/
 dist/
-custommarket-frontend/dist/
 dist-ssr/
-custommarket-frontend/dist-ssr/
 build/
-.apt_generated/
-
-# Logs
 *.log
-logs/
 
-# Backups and temporary files
-*backup*
-*.bak
-*.tmp
-
-# IDE and Editor
-.idea/
-.vscode/
-*.iml
-*.iws
-*.ipr
-.classpath
-.project
-.settings
-.factorypath
-.springBeans
-.sts4-cache
-
-# OS generated files
-.DS_Store
-Thumbs.db
-
-# Environment variables
+# Local configuration and uploads
 .env
 .env.local
 .env.*.local
+uploads/
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

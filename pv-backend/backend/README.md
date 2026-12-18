@@ -102,6 +102,11 @@ Flyway manages all schema changes. Migration files are in:
 | `V3__align_review_rating_type.sql` | Aligns review rating column type |
 | `V4__brand_admin_system.sql` | Brand profiles/history, product approval history, notifications, audit logs, platform settings, content reports, moderation actions |
 | `V5__notification_preferences.sql` | Per-user notification preference columns |
+| `V6__user_credentials_recovery.sql` | Username and account recovery fields |
+| `V7__seed_school_bag_catalog.sql` | School bag catalog seed data |
+| `V8__seed_community_designs.sql` | Example community designs |
+| `V9__design_preview_images.sql` | Saved design preview images |
+| `V10__design_interests.sql` | Brand interest and creator license proposals |
 
 On first startup, Flyway runs all pending migrations automatically.
 To view migration history: `SELECT * FROM flyway_schema_history;`
